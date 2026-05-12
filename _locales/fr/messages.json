@@ -1,0 +1,22 @@
+{
+  "extDescription": {
+    "message": "Défilement automatique vertical ou horizontal : vitesse réglable, nombre de passages limité ou mode infini, pause auto au scroll manuel."
+  },
+  "direction":        { "message": "Direction" },
+  "vertical":         { "message": "Vertical" },
+  "horizontal":       { "message": "Horizontal" },
+  "speed":            { "message": "Vitesse" },
+  "passes":           { "message": "Nombre de passages" },
+  "infinite":         { "message": "Infini" },
+  "passHint":         { "message": "Un passage = une traversée complète dans un sens." },
+  "start":            { "message": "Démarrer" },
+  "stop":             { "message": "Arrêter" },
+  "errSpeed":         { "message": "Vitesse invalide" },
+  "errPasses":        { "message": "Nombre de passages invalide" },
+  "errNoTab":         { "message": "Aucun onglet actif" },
+  "errInject":        { "message": "Injection impossible (page protégée ?)" },
+  "errStart":         { "message": "Erreur au démarrage" },
+  "errNotScrollable": { "message": "Page non scrollable dans cette direction" },
+  "statusStarted":    { "message": "Défilement lancé" },
+  "statusStopped":    { "message": "Arrêté" }
+}

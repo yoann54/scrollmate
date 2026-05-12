@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 560" width="1400" height="560">
+  <rect width="1400" height="560" fill="#1d4ed8"/>
+  <circle cx="1380" cy="-60" r="380" fill="#3b82f6" opacity="0.5"/>
+  <circle cx="-60" cy="620" r="300" fill="#1e40af" opacity="0.55"/>
+
+  <g transform="translate(180, 170)">
+    <rect width="220" height="220" rx="46" fill="#ffffff"/>
+    <g fill="none" stroke="#1d4ed8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" transform="translate(30,30) scale(1.25)">
+      <line x1="64" y1="30" x2="64" y2="98"/>
+      <polyline points="46,46 64,28 82,46"/>
+      <polyline points="46,82 64,100 82,82"/>
+    </g>
+  </g>
+
+  <text x="460" y="290" font-family="DejaVu Sans, Arial, sans-serif" font-size="96" font-weight="700" fill="#ffffff">ScrollMate</text>
+  <text x="462" y="346" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="400" fill="#ffffff" opacity="0.92">Auto-scroll any web page.</text>
+  <text x="462" y="388" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="400" fill="#ffffff" opacity="0.92">Set speed, set passes, hit start.</text>
+</svg>

@@ -1,0 +1,22 @@
+{
+  "extDescription": {
+    "message": "Scorrimento automatico verticale o orizzontale: velocità regolabile, numero di passaggi limitato o infinito, pausa automatica allo scorrimento manuale."
+  },
+  "direction":        { "message": "Direzione" },
+  "vertical":         { "message": "Verticale" },
+  "horizontal":       { "message": "Orizzontale" },
+  "speed":            { "message": "Velocità" },
+  "passes":           { "message": "Numero di passaggi" },
+  "infinite":         { "message": "Infinito" },
+  "passHint":         { "message": "Un passaggio = un tragitto completo in una direzione." },
+  "start":            { "message": "Avvia" },
+  "stop":             { "message": "Ferma" },
+  "errSpeed":         { "message": "Velocità non valida" },
+  "errPasses":        { "message": "Numero di passaggi non valido" },
+  "errNoTab":         { "message": "Nessuna scheda attiva" },
+  "errInject":        { "message": "Impossibile iniettare (pagina protetta?)" },
+  "errStart":         { "message": "Errore di avvio" },
+  "errNotScrollable": { "message": "La pagina non è scorrevole in questa direzione" },
+  "statusStarted":    { "message": "Scorrimento avviato" },
+  "statusStopped":    { "message": "Fermato" }
+}

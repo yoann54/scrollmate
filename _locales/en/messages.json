@@ -1,0 +1,22 @@
+{
+  "extDescription": {
+    "message": "Auto-scroll any page vertically or horizontally. Adjustable speed, limited or infinite passes, auto-pauses on manual scroll."
+  },
+  "direction":        { "message": "Direction" },
+  "vertical":         { "message": "Vertical" },
+  "horizontal":       { "message": "Horizontal" },
+  "speed":            { "message": "Speed" },
+  "passes":           { "message": "Number of passes" },
+  "infinite":         { "message": "Infinite" },
+  "passHint":         { "message": "One pass = one full traversal in a single direction." },
+  "start":            { "message": "Start" },
+  "stop":             { "message": "Stop" },
+  "errSpeed":         { "message": "Invalid speed" },
+  "errPasses":        { "message": "Invalid number of passes" },
+  "errNoTab":         { "message": "No active tab" },
+  "errInject":        { "message": "Cannot inject (protected page?)" },
+  "errStart":         { "message": "Startup error" },
+  "errNotScrollable": { "message": "Page is not scrollable in this direction" },
+  "statusStarted":    { "message": "Scrolling started" },
+  "statusStopped":    { "message": "Stopped" }
+}

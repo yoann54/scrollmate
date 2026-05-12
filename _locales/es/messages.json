@@ -1,0 +1,22 @@
+{
+  "extDescription": {
+    "message": "Desplazamiento automático vertical u horizontal: velocidad ajustable, número limitado o infinito de pasadas, pausa automática al desplazarse manualmente."
+  },
+  "direction":        { "message": "Dirección" },
+  "vertical":         { "message": "Vertical" },
+  "horizontal":       { "message": "Horizontal" },
+  "speed":            { "message": "Velocidad" },
+  "passes":           { "message": "Número de pasadas" },
+  "infinite":         { "message": "Infinito" },
+  "passHint":         { "message": "Una pasada = un recorrido completo en un sentido." },
+  "start":            { "message": "Iniciar" },
+  "stop":             { "message": "Detener" },
+  "errSpeed":         { "message": "Velocidad no válida" },
+  "errPasses":        { "message": "Número de pasadas no válido" },
+  "errNoTab":         { "message": "No hay pestaña activa" },
+  "errInject":        { "message": "No se puede inyectar (¿página protegida?)" },
+  "errStart":         { "message": "Error al iniciar" },
+  "errNotScrollable": { "message": "La página no es desplazable en esta dirección" },
+  "statusStarted":    { "message": "Desplazamiento iniciado" },
+  "statusStopped":    { "message": "Detenido" }
+}

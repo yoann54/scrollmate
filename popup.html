@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <svg class="logo-mark" viewBox="0 0 128 128" aria-hidden="true">
+        <rect x="4" y="4" width="120" height="120" rx="26" fill="#2563eb"/>
+        <g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="64" y1="30" x2="64" y2="98"/>
+          <polyline points="46,46 64,28 82,46"/>
+          <polyline points="46,82 64,100 82,82"/>
+        </g>
+      </svg>
+      <h1>ScrollMate</h1>
+    </header>
+
+    <div class="field">
+      <span class="field-label" data-i18n="direction">Direction</span>
+      <div class="segmented" role="radiogroup">
+        <label class="seg">
+          <input type="radio" name="axis" value="y" checked>
+          <span>
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 2v12M4 6l4-4 4 4M4 10l4 4 4-4"/>
+            </svg>
+            <span data-i18n="vertical">Vertical</span>
+          </span>
+        </label>
+        <label class="seg">
+          <input type="radio" name="axis" value="x">
+          <span>
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 8h12M6 4 2 8l4 4M10 4l4 4-4 4"/>
+            </svg>
+            <span data-i18n="horizontal">Horizontal</span>
+          </span>
+        </label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="speed" class="field-label" data-i18n="speed">Speed</label>
+      <div class="input-suffix">
+        <input type="number" id="speed" min="1" max="20000" value="200">
+        <span class="suffix">px/s</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-row">
+        <label for="passes" class="field-label" data-i18n="passes">Number of passes</label>
+        <label class="switch">
+          <input type="checkbox" id="infinite">
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+          <span class="switch-label" data-i18n="infinite">Infinite</span>
+        </label>
+      </div>
+      <input type="number" id="passes" min="1" max="9999" value="1">
+      <small data-i18n="passHint">One pass = one full traversal in a single direction.</small>
+    </div>
+
+    <div class="actions">
+      <button id="stop" class="btn btn-ghost" data-i18n="stop">Stop</button>
+      <button id="start" class="btn btn-primary" data-i18n="start">Start</button>
+    </div>
+
+    <div id="status" class="status" role="status"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

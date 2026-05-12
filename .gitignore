@@ -1,0 +1,26 @@
+# Packaged extension (regenerated from source for each release)
+*.zip
+
+# OS metadata
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+
+# Pasted screenshots / clipboard images
+Image collée*.png
+Capture d'écran*.png
+Screenshot*.png
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Dependency dirs (in case a build step is added later)
+node_modules/
+
+# Logs
+*.log

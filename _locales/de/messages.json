@@ -1,0 +1,22 @@
+{
+  "extDescription": {
+    "message": "Automatisches vertikales oder horizontales Scrollen: einstellbare Geschwindigkeit, begrenzte oder unendliche Durchläufe, automatische Pause beim manuellen Scrollen."
+  },
+  "direction":        { "message": "Richtung" },
+  "vertical":         { "message": "Vertikal" },
+  "horizontal":       { "message": "Horizontal" },
+  "speed":            { "message": "Geschwindigkeit" },
+  "passes":           { "message": "Anzahl der Durchläufe" },
+  "infinite":         { "message": "Unendlich" },
+  "passHint":         { "message": "Ein Durchlauf = eine vollständige Bewegung in eine Richtung." },
+  "start":            { "message": "Starten" },
+  "stop":             { "message": "Stoppen" },
+  "errSpeed":         { "message": "Ungültige Geschwindigkeit" },
+  "errPasses":        { "message": "Ungültige Anzahl von Durchläufen" },
+  "errNoTab":         { "message": "Kein aktiver Tab" },
+  "errInject":        { "message": "Einspielung nicht möglich (geschützte Seite?)" },
+  "errStart":         { "message": "Startfehler" },
+  "errNotScrollable": { "message": "Seite ist in dieser Richtung nicht scrollbar" },
+  "statusStarted":    { "message": "Scrollen gestartet" },
+  "statusStopped":    { "message": "Gestoppt" }
+}
