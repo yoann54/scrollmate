@@ -17,10 +17,10 @@
 ## Submission steps
 
 1. Open the [Chrome Web Store developer dashboard](https://chrome.google.com/webstore/devconsole).
-2. Click "New item" and upload `../scrollmate-1.0.0.zip`.
+2. Click "New item" and upload the release zip (`../scrollmate-<version>.zip`, see the root README).
 3. Default language: set to **English (en)**.
 4. For each of the 5 supported languages, click "Add language", then paste name / summary / detailed description from the corresponding `listing-*.md`.
 5. Upload `banner-440x280.png` as Small promo tile. Optionally upload `banner-1400x560.png` as Marquee.
 6. Upload your screenshots.
-7. Fill in privacy section: declare `storage` and `activeTab` permissions, paste your privacy policy URL.
+7. Fill in privacy section: declare `scripting`, `activeTab` and `storage` permissions (justifications ready in `privacy-form.md`), paste your privacy policy URL.
 8. Submit for review. First review typically takes a few days.

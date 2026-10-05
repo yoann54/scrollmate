@@ -1,6 +1,6 @@
 {
   "extDescription": {
-    "message": "Desplazamiento automático vertical u horizontal: velocidad ajustable, número limitado o infinito de pasadas, pausa automática al desplazarse manualmente."
+    "message": "Desplazamiento automático vertical u horizontal. Velocidad ajustable, número de pasadas o modo infinito, pausa al desplazar."
   },
   "direction":        { "message": "Dirección" },
   "vertical":         { "message": "Vertical" },

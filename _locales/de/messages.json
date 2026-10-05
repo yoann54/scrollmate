@@ -1,6 +1,6 @@
 {
   "extDescription": {
-    "message": "Automatisches vertikales oder horizontales Scrollen: einstellbare Geschwindigkeit, begrenzte oder unendliche Durchläufe, automatische Pause beim manuellen Scrollen."
+    "message": "Automatisches vertikales oder horizontales Scrollen. Geschwindigkeit, Durchläufe oder Endlosmodus, Pause beim Scrollen."
   },
   "direction":        { "message": "Richtung" },
   "vertical":         { "message": "Vertikal" },

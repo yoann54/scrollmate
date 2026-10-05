@@ -15,7 +15,7 @@ Lea artículos sin usar las manos, supervise paneles, recorra páginas largas �
 ★ CARACTERÍSTICAS
 • Desplazamiento vertical u horizontal
 • Velocidad ajustable en píxeles por segundo
-• Número fijo de pasadas (p. ej. 3 idas y vueltas) o modo bucle infinito
+• Número fijo de pasadas (2 pasadas = 1 ida y vuelta) o modo bucle infinito
 • Pausa automática al tocar la rueda, deslizar o pulsar una flecha
 • Recuerda sus últimos ajustes
 • Disponible en inglés, francés, español, alemán e italiano

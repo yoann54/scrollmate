@@ -15,7 +15,7 @@ Lesen Sie Artikel freihändig, überwachen Sie Dashboards, durchlaufen Sie lange
 ★ FUNKTIONEN
 • Vertikales oder horizontales Scrollen
 • Einstellbare Geschwindigkeit in Pixeln pro Sekunde
-• Feste Anzahl von Durchläufen (z. B. 3 Hin- und Rückläufe) oder Endlosmodus
+• Feste Anzahl von Durchläufen (2 Durchläufe = 1 Hin- und Rücklauf) oder Endlosmodus
 • Automatische Pause beim Berühren des Mausrads, Wischen oder Drücken einer Pfeiltaste
 • Merkt sich Ihre letzten Einstellungen
 • Verfügbar in Englisch, Französisch, Spanisch, Deutsch und Italienisch

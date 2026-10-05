@@ -48,15 +48,17 @@ async function loadSettings() {
   syncInfiniteUI();
 }
 
-async function saveSettings() {
-  const settings = {
+function readSettings() {
+  return {
     speed: parseInt(speedInput.value, 10),
     passes: parseInt(passesInput.value, 10),
     axis: getAxis(),
     infinite: infiniteInput.checked,
   };
+}
+
+async function saveSettings(settings) {
   await chrome.storage.local.set({ [STORAGE_KEY]: settings });
-  return settings;
 }
 
 async function getActiveTab() {
@@ -81,11 +83,13 @@ async function sendMessage(tabId, message) {
 
 startBtn.addEventListener('click', async () => {
   setStatus('');
-  const settings = await saveSettings();
-  if (!settings.speed || settings.speed < 1) return setStatus(t('errSpeed'), true);
-  if (!settings.infinite && (!settings.passes || settings.passes < 1)) {
+  const settings = readSettings();
+  const maxSpeed = parseInt(speedInput.max, 10);
+  if (!(settings.speed >= 1 && settings.speed <= maxSpeed)) return setStatus(t('errSpeed'), true);
+  if (!settings.infinite && !(settings.passes >= 1)) {
     return setStatus(t('errPasses'), true);
   }
+  await saveSettings(settings);
 
   const tab = await getActiveTab();
   if (!tab?.id) return setStatus(t('errNoTab'), true);
@@ -117,9 +121,18 @@ startBtn.addEventListener('click', async () => {
 stopBtn.addEventListener('click', async () => {
   const tab = await getActiveTab();
   if (!tab?.id) return;
-  await sendMessage(tab.id, { type: 'stop' });
-  setStatus(t('statusStopped'));
+  const res = await sendMessage(tab.id, { type: 'stop' });
+  setStatus(res?.ok ? t('statusStopped') : '');
 });
+
+async function syncRunningState() {
+  const tab = await getActiveTab();
+  if (!tab?.id) return;
+  // Fails silently when the content script was never injected in this tab.
+  const res = await sendMessage(tab.id, { type: 'status' });
+  if (res?.running) setStatus(t('statusStarted'));
+}
 
 applyTranslations();
 loadSettings();
+syncRunningState();

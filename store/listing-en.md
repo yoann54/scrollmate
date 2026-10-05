@@ -15,7 +15,7 @@ Read articles hands-free, monitor dashboards, sweep long pages — ScrollMate sc
 ★ FEATURES
 • Vertical or horizontal scrolling
 • Adjustable speed in pixels per second
-• Fixed number of passes (e.g. 3 round trips) or infinite-loop mode
+• Fixed number of passes (2 passes = 1 round trip) or infinite-loop mode
 • Automatic pause as soon as you touch the wheel, swipe, or press an arrow key
 • Remembers your last settings
 • Available in English, French, Spanish, German and Italian

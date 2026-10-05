@@ -17,8 +17,10 @@
   }
 
   function applyScroll(axis, value) {
-    if (axis === 'y') window.scrollTo(window.scrollX, value);
-    else window.scrollTo(value, window.scrollY);
+    // 'instant' overrides any page-level `scroll-behavior: smooth`, which would
+    // otherwise animate each step and make the observed position lag behind.
+    if (axis === 'y') window.scrollTo({ top: value, behavior: 'instant' });
+    else window.scrollTo({ left: value, behavior: 'instant' });
   }
 
   function stop() {
@@ -29,7 +31,9 @@
   function step(ts) {
     if (!state) return;
     if (state.lastTs == null) state.lastTs = ts;
-    const dt = (ts - state.lastTs) / 1000;
+    // rAF is paused in background tabs: cap dt so returning to the tab
+    // doesn't jump straight to the end of the page.
+    const dt = Math.min((ts - state.lastTs) / 1000, 0.1);
     state.lastTs = ts;
 
     const max = getMax(state.axis);
@@ -38,8 +42,12 @@
       return;
     }
 
-    const current = getCurrent(state.axis);
-    let next = current + state.speed * dt * state.direction;
+    const observed = getCurrent(state.axis);
+    if (Math.abs(observed - state.lastApplied) > 2) {
+      state.position = observed;
+    }
+
+    let next = state.position + state.speed * dt * state.direction;
 
     let passCompleted = false;
     if (next >= max) {
@@ -52,6 +60,8 @@
       state.direction = 1;
     }
 
+    state.position = next;
+    state.lastApplied = next;
     applyScroll(state.axis, next);
 
     if (passCompleted) {
@@ -80,6 +90,8 @@
       infinite: !!cfg.infinite,
       passesDone: 0,
       direction,
+      position: current,
+      lastApplied: current,
       lastTs: null,
       rafId: null,
     };
@@ -100,6 +112,7 @@
     const isEditable = target && (
       target.tagName === 'INPUT' ||
       target.tagName === 'TEXTAREA' ||
+      target.tagName === 'SELECT' ||
       target.isContentEditable
     );
     if (isEditable) return;
@@ -115,6 +128,5 @@
     } else if (msg?.type === 'status') {
       sendResponse({ running: !!state });
     }
-    return true;
   });
 })();

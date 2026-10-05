@@ -10,7 +10,7 @@ A lightweight Chrome extension (Manifest V3) that scrolls any web page for you, 
 
 - Vertical or horizontal scrolling
 - Adjustable speed in pixels per second
-- Fixed number of passes (e.g. 3 round trips) or infinite-loop mode
+- Fixed number of passes (one pass = one top-to-bottom traversal; 2 passes = 1 round trip) or infinite-loop mode
 - Auto-pauses as soon as you touch the wheel, swipe, or press an arrow key
 - Remembers your last settings
 - Localized UI in 5 languages
@@ -48,7 +48,7 @@ PRIVACY.md             Privacy policy (EN, with translations: .fr, .es, .de, .it
 The zip uploaded to the Chrome Web Store is regenerated from source:
 
 ```bash
-zip -r scrollmate-1.0.0.zip \
+zip -r "scrollmate-$(grep -oP '"version":\s*"\K[^"]+' manifest.json).zip" \
   manifest.json content.js popup.html popup.css popup.js \
   _locales icons/icon-16.png icons/icon-32.png icons/icon-48.png icons/icon-128.png
 ```

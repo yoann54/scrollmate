@@ -15,7 +15,7 @@ Leggi articoli a mani libere, monitora dashboard, scorri pagine lunghe — Scrol
 ★ CARATTERISTICHE
 • Scorrimento verticale o orizzontale
 • Velocità regolabile in pixel al secondo
-• Numero fisso di passaggi (es. 3 andate e ritorni) o modalità a ciclo infinito
+• Numero fisso di passaggi (2 passaggi = 1 andata e ritorno) o modalità a ciclo infinito
 • Pausa automatica al tocco della rotellina, allo swipe o alla pressione di una freccia
 • Memorizza le ultime impostazioni
 • Disponibile in inglese, francese, spagnolo, tedesco e italiano

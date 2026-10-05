@@ -15,7 +15,7 @@ Lisez des articles sans toucher la souris, surveillez un dashboard, balayez de l
 ★ FONCTIONNALITÉS
 • Défilement vertical ou horizontal
 • Vitesse réglable en pixels par seconde
-• Nombre de passages fixe (ex. 3 allers-retours) ou mode boucle infinie
+• Nombre de passages fixe (2 passages = 1 aller-retour) ou mode boucle infinie
 • Pause automatique dès que vous touchez la molette, glissez ou appuyez sur une flèche
 • Mémorise vos derniers réglages
 • Disponible en anglais, français, espagnol, allemand et italien

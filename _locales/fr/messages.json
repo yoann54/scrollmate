@@ -1,6 +1,6 @@
 {
   "extDescription": {
-    "message": "Défilement automatique vertical ou horizontal : vitesse réglable, nombre de passages limité ou mode infini, pause auto au scroll manuel."
+    "message": "Défilement automatique vertical ou horizontal. Vitesse réglable, nombre de passages ou mode infini, pause auto au scroll manuel."
   },
   "direction":        { "message": "Direction" },
   "vertical":         { "message": "Vertical" },

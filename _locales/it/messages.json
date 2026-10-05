@@ -1,6 +1,6 @@
 {
   "extDescription": {
-    "message": "Scorrimento automatico verticale o orizzontale: velocità regolabile, numero di passaggi limitato o infinito, pausa automatica allo scorrimento manuale."
+    "message": "Scorrimento automatico verticale o orizzontale. Velocità regolabile, passaggi limitati o infiniti, pausa allo scorrimento manuale."
   },
   "direction":        { "message": "Direzione" },
   "vertical":         { "message": "Verticale" },
