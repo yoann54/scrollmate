@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(unzip -l scrollmate-1.0.0.zip)",
+      "Bash(zip -r scrollmate-1.0.1.zip manifest.json content.js popup.html popup.css popup.js _locales icons -x \"*.DS_Store\")",
+      "Bash(unzip -l scrollmate-1.0.1.zip)"
+    ]
+  }
+}
