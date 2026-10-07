@@ -1,15 +1,16 @@
 (() => {
-  if (window.__autoscrollInstalled) return;
-  window.__autoscrollInstalled = true;
+  // Replace any previous instance instead of bailing out: after an extension
+  // update the old one is orphaned (its runtime messaging no longer works).
+  window.__autoscrollTeardown?.();
 
   let state = null;
 
   function getMax(axis) {
-    const doc = document.documentElement;
-    if (axis === 'y') {
-      return Math.max(doc.scrollHeight, document.body?.scrollHeight || 0) - window.innerHeight;
-    }
-    return Math.max(doc.scrollWidth, document.body?.scrollWidth || 0) - window.innerWidth;
+    // clientHeight/Width exclude scrollbars, unlike innerHeight/Width, so this
+    // matches the real maximum scrollY/scrollX.
+    const el = document.scrollingElement || document.documentElement;
+    if (axis === 'y') return el.scrollHeight - el.clientHeight;
+    return el.scrollWidth - el.clientWidth;
   }
 
   function getCurrent(axis) {
@@ -50,11 +51,13 @@
     let next = state.position + state.speed * dt * state.direction;
 
     let passCompleted = false;
-    if (next >= max) {
+    // Only end a pass when moving towards that edge: on the first frame dt is 0,
+    // so starting at the top (or bottom) must not count as a completed pass.
+    if (state.direction > 0 && next >= max) {
       next = max;
       passCompleted = true;
       state.direction = -1;
-    } else if (next <= 0) {
+    } else if (state.direction < 0 && next <= 0) {
       next = 0;
       passCompleted = true;
       state.direction = 1;
@@ -104,9 +107,8 @@
     'PageUp', 'PageDown', 'Home', 'End', ' ', 'Spacebar',
   ]);
 
-  window.addEventListener('wheel', () => { if (state) stop(); }, { passive: true, capture: true });
-  window.addEventListener('touchstart', () => { if (state) stop(); }, { passive: true, capture: true });
-  window.addEventListener('keydown', (e) => {
+  const onUserScroll = () => { if (state) stop(); };
+  const onKeyDown = (e) => {
     if (!state) return;
     const target = e.target;
     const isEditable = target && (
@@ -117,9 +119,9 @@
     );
     if (isEditable) return;
     if (SCROLL_KEYS.has(e.key)) stop();
-  }, { capture: true });
+  };
 
-  chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+  const onMessage = (msg, _sender, sendResponse) => {
     if (msg?.type === 'start') {
       sendResponse(start(msg.config));
     } else if (msg?.type === 'stop') {
@@ -128,5 +130,18 @@
     } else if (msg?.type === 'status') {
       sendResponse({ running: !!state });
     }
-  });
+  };
+
+  window.addEventListener('wheel', onUserScroll, { passive: true, capture: true });
+  window.addEventListener('touchstart', onUserScroll, { passive: true, capture: true });
+  window.addEventListener('keydown', onKeyDown, { capture: true });
+  chrome.runtime.onMessage.addListener(onMessage);
+
+  window.__autoscrollTeardown = () => {
+    stop();
+    window.removeEventListener('wheel', onUserScroll, { capture: true });
+    window.removeEventListener('touchstart', onUserScroll, { capture: true });
+    window.removeEventListener('keydown', onKeyDown, { capture: true });
+    try { chrome.runtime.onMessage.removeListener(onMessage); } catch {}
+  };
 })();
